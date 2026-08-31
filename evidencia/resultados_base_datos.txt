@@ -1,0 +1,61 @@
+Pager usage is off.
+=== ULTIMAS EJECUCIONES ===
+      job_name       |  status   | duration_ms | read_count | write_count | skip_count 
+---------------------+-----------+-------------+------------+-------------+------------
+ annualStatementJob  | COMPLETED |          65 |       1000 |         614 |        386
+ monthlyInterestJob  | COMPLETED |          75 |       1000 |         370 |        630
+ dailyTransactionJob | COMPLETED |         145 |       1000 |         401 |        599
+ annualStatementJob  | COMPLETED |          76 |       1000 |         614 |        386
+ monthlyInterestJob  | COMPLETED |          66 |       1000 |         370 |        630
+ dailyTransactionJob | COMPLETED |         135 |       1000 |         401 |        599
+ annualStatementJob  | COMPLETED |          83 |       1000 |         614 |        386
+ monthlyInterestJob  | COMPLETED |          61 |       1000 |         370 |        630
+ dailyTransactionJob | COMPLETED |         163 |       1000 |         401 |        599
+ annualStatementJob  | COMPLETED |         109 |       1000 |         614 |        386
+ monthlyInterestJob  | COMPLETED |         101 |       1000 |         370 |        630
+ dailyTransactionJob | COMPLETED |         203 |       1000 |         401 |        599
+(12 rows)
+
+=== RESULTADO TRANSACCIONES ===
+ transacciones_validas | anomalias | ids_unicos 
+-----------------------+-----------+------------
+                   401 |        63 |        401
+(1 row)
+
+=== RESULTADO INTERESES ===
+ cuentas_con_interes | interes_total 
+---------------------+---------------
+                  50 |       2889.50
+(1 row)
+
+=== RESULTADO ANUAL ===
+ movimientos_anuales | cuentas | saldo_neto 
+---------------------+---------+------------
+                 614 |      20 | -496000.00
+(1 row)
+
+=== REGISTROS RECHAZADOS ===
+    run_id     |      job_name       | rechazados 
+---------------+---------------------+------------
+ 1788137313502 | annualStatementJob  |        386
+ 1788137313502 | dailyTransactionJob |        599
+ 1788137313502 | monthlyInterestJob  |        630
+(3 rows)
+
+=== REPOSITORIO SPRING BATCH ===
+ job_execution_id | job_instance_id |  status   | exit_code 
+------------------+-----------------+-----------+-----------
+               22 |              21 | COMPLETED | COMPLETED
+               21 |              20 | COMPLETED | COMPLETED
+               20 |              19 | COMPLETED | COMPLETED
+               19 |              18 | COMPLETED | COMPLETED
+               18 |              17 | COMPLETED | COMPLETED
+               17 |              16 | COMPLETED | COMPLETED
+               16 |              15 | COMPLETED | COMPLETED
+               15 |              14 | COMPLETED | COMPLETED
+               14 |              13 | COMPLETED | COMPLETED
+               13 |              12 | COMPLETED | COMPLETED
+               12 |              11 | COMPLETED | COMPLETED
+               11 |              10 | COMPLETED | COMPLETED
+(12 rows)
+

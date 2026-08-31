@@ -1,0 +1,77 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+20:48:31.874 INFO  [main] c.d.b.b.BankBatchResilienceApplication - Starting BankBatchResilienceApplication v0.0.1-SNAPSHOT using Java 21.0.11 with PID 4003 (/Users/lucas/Documents/Codex/2026-08-30/vi/work/scaffold/bank-batch-resilience/target/bank-batch-resilience-0.0.1-SNAPSHOT.jar started by lucas in /Users/lucas/Documents/Codex/2026-08-30/vi/work/scaffold/bank-batch-resilience)
+20:48:31.875 INFO  [main] c.d.b.b.BankBatchResilienceApplication - No active profile set, falling back to 1 default profile: "default"
+20:48:32.166 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+20:48:32.204 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@24d61e4
+20:48:32.204 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+20:48:32.272 INFO  [main] o.s.b.c.s.item.ChunkOrientedTasklet - DEPRECATION NOTE: The legacy implementation of the chunk-oriented processing model is deprecated as of Spring Batch 6.0 and will be removed in version 7.0.
+20:48:32.283 INFO  [main] o.s.b.c.s.item.ChunkOrientedTasklet - DEPRECATION NOTE: The legacy implementation of the chunk-oriented processing model is deprecated as of Spring Batch 6.0 and will be removed in version 7.0.
+20:48:32.289 INFO  [main] o.s.b.c.s.item.ChunkOrientedTasklet - DEPRECATION NOTE: The legacy implementation of the chunk-oriented processing model is deprecated as of Spring Batch 6.0 and will be removed in version 7.0.
+20:48:32.345 INFO  [main] c.d.b.b.BankBatchResilienceApplication - Started BankBatchResilienceApplication in 0.612 seconds (process running for 0.759)
+20:48:32.346 INFO  [main] c.d.b.batch.runner.BatchJobRunner - CONFIGURACION gridSize=4 corePool=4 maxPool=4 chunkSize=50 job=all
+20:48:32.359 INFO  [main] o.s.b.c.l.s.TaskExecutorJobLauncher - Job: [SimpleJob: [name=dailyTransactionJob]] launched with the following parameters: [{JobParameter{name='run.id', value=1788137312346, type=class java.lang.Long, identifying=true},JobParameter{name='dataset', value=semana_3, type=class java.lang.String, identifying=true}}]
+20:48:32.377 INFO  [main] c.d.b.b.listener.JobRunAuditListener - JOB_INICIO nombre=dailyTransactionJob executionId=17 parametros={JobParameter{name='run.id', value=1788137312346, type=class java.lang.Long, identifying=true},JobParameter{name='dataset', value=semana_3, type=class java.lang.String, identifying=true}}
+20:48:32.382 INFO  [main] o.s.batch.core.step.AbstractStep - Executing step: [transactionPrepareStep]
+20:48:32.386 INFO  [main] o.s.batch.core.step.AbstractStep - Step: [transactionPrepareStep] executed in 4ms
+20:48:32.391 INFO  [main] o.s.batch.core.step.AbstractStep - Executing step: [transactionManagerStep]
+20:48:32.400 INFO  [batch-partition-1] o.s.batch.core.step.AbstractStep - Executing step: [transactionWorkerStep:partition3]
+20:48:32.401 INFO  [batch-partition-3] o.s.batch.core.step.AbstractStep - Executing step: [transactionWorkerStep:partition2]
+20:48:32.401 INFO  [batch-partition-2] o.s.batch.core.step.AbstractStep - Executing step: [transactionWorkerStep:partition1]
+20:48:32.402 INFO  [batch-partition-4] o.s.batch.core.step.AbstractStep - Executing step: [transactionWorkerStep:partition0]
+20:48:32.494 INFO  [batch-partition-4] o.s.batch.core.step.AbstractStep - Step: [transactionWorkerStep:partition0] executed in 94ms
+20:48:32.499 INFO  [batch-partition-1] o.s.batch.core.step.AbstractStep - Step: [transactionWorkerStep:partition3] executed in 99ms
+20:48:32.500 INFO  [batch-partition-2] o.s.batch.core.step.AbstractStep - Step: [transactionWorkerStep:partition1] executed in 100ms
+20:48:32.502 INFO  [batch-partition-3] o.s.batch.core.step.AbstractStep - Step: [transactionWorkerStep:partition2] executed in 102ms
+20:48:32.504 INFO  [main] o.s.batch.core.step.AbstractStep - Step: [transactionManagerStep] executed in 114ms
+20:48:32.508 INFO  [main] o.s.batch.core.step.AbstractStep - Executing step: [transactionSummaryStep]
+20:48:32.509 INFO  [main] o.s.batch.core.step.AbstractStep - Step: [transactionSummaryStep] executed in 1ms
+20:48:32.512 INFO  [main] c.d.b.b.listener.JobRunAuditListener - JOB_FIN nombre=dailyTransactionJob estado=COMPLETED duracionMs=135 leidos=1000 escritos=401 omitidos=599
+20:48:32.513 INFO  [main] o.s.b.c.l.s.TaskExecutorJobLauncher - Job: [SimpleJob: [name=dailyTransactionJob]] completed with the following parameters: [{JobParameter{name='run.id', value=1788137312346, type=class java.lang.Long, identifying=true},JobParameter{name='dataset', value=semana_3, type=class java.lang.String, identifying=true}}] and the following status: [COMPLETED] in 135ms
+20:48:32.513 INFO  [main] c.d.b.batch.runner.BatchJobRunner - EXECUTION_SUMMARY|daily-transactions|COMPLETED|135|1000|401|599
+20:48:32.515 INFO  [main] o.s.b.c.l.s.TaskExecutorJobLauncher - Job: [SimpleJob: [name=monthlyInterestJob]] launched with the following parameters: [{JobParameter{name='run.id', value=1788137312346, type=class java.lang.Long, identifying=true},JobParameter{name='dataset', value=semana_3, type=class java.lang.String, identifying=true}}]
+20:48:32.515 INFO  [main] c.d.b.b.listener.JobRunAuditListener - JOB_INICIO nombre=monthlyInterestJob executionId=18 parametros={JobParameter{name='run.id', value=1788137312346, type=class java.lang.Long, identifying=true},JobParameter{name='dataset', value=semana_3, type=class java.lang.String, identifying=true}}
+20:48:32.516 INFO  [main] o.s.batch.core.step.AbstractStep - Executing step: [interestPrepareStep]
+20:48:32.517 INFO  [main] o.s.batch.core.step.AbstractStep - Step: [interestPrepareStep] executed in 1ms
+20:48:32.519 INFO  [main] o.s.batch.core.step.AbstractStep - Executing step: [interestManagerStep]
+20:48:32.524 INFO  [batch-partition-4] o.s.batch.core.step.AbstractStep - Executing step: [interestWorkerStep:partition1]
+20:48:32.524 INFO  [batch-partition-1] o.s.batch.core.step.AbstractStep - Executing step: [interestWorkerStep:partition0]
+20:48:32.524 INFO  [batch-partition-3] o.s.batch.core.step.AbstractStep - Executing step: [interestWorkerStep:partition2]
+20:48:32.524 INFO  [batch-partition-2] o.s.batch.core.step.AbstractStep - Executing step: [interestWorkerStep:partition3]
+20:48:32.573 INFO  [batch-partition-1] o.s.batch.core.step.AbstractStep - Step: [interestWorkerStep:partition0] executed in 49ms
+20:48:32.576 INFO  [batch-partition-4] o.s.batch.core.step.AbstractStep - Step: [interestWorkerStep:partition1] executed in 52ms
+20:48:32.578 INFO  [batch-partition-2] o.s.batch.core.step.AbstractStep - Step: [interestWorkerStep:partition3] executed in 54ms
+20:48:32.579 INFO  [batch-partition-3] o.s.batch.core.step.AbstractStep - Step: [interestWorkerStep:partition2] executed in 55ms
+20:48:32.580 INFO  [main] o.s.batch.core.step.AbstractStep - Step: [interestManagerStep] executed in 60ms
+20:48:32.581 INFO  [main] c.d.b.b.listener.JobRunAuditListener - JOB_FIN nombre=monthlyInterestJob estado=COMPLETED duracionMs=66 leidos=1000 escritos=370 omitidos=630
+20:48:32.582 INFO  [main] o.s.b.c.l.s.TaskExecutorJobLauncher - Job: [SimpleJob: [name=monthlyInterestJob]] completed with the following parameters: [{JobParameter{name='run.id', value=1788137312346, type=class java.lang.Long, identifying=true},JobParameter{name='dataset', value=semana_3, type=class java.lang.String, identifying=true}}] and the following status: [COMPLETED] in 66ms
+20:48:32.582 INFO  [main] c.d.b.batch.runner.BatchJobRunner - EXECUTION_SUMMARY|monthly-interest|COMPLETED|66|1000|370|630
+20:48:32.583 INFO  [main] o.s.b.c.l.s.TaskExecutorJobLauncher - Job: [SimpleJob: [name=annualStatementJob]] launched with the following parameters: [{JobParameter{name='run.id', value=1788137312346, type=class java.lang.Long, identifying=true},JobParameter{name='dataset', value=semana_3, type=class java.lang.String, identifying=true}}]
+20:48:32.583 INFO  [main] c.d.b.b.listener.JobRunAuditListener - JOB_INICIO nombre=annualStatementJob executionId=19 parametros={JobParameter{name='run.id', value=1788137312346, type=class java.lang.Long, identifying=true},JobParameter{name='dataset', value=semana_3, type=class java.lang.String, identifying=true}}
+20:48:32.584 INFO  [main] o.s.batch.core.step.AbstractStep - Executing step: [annualPrepareStep]
+20:48:32.585 INFO  [main] o.s.batch.core.step.AbstractStep - Step: [annualPrepareStep] executed in 
+20:48:32.586 INFO  [main] o.s.batch.core.step.AbstractStep - Executing step: [annualManagerStep]
+20:48:32.590 INFO  [batch-partition-3] o.s.batch.core.step.AbstractStep - Executing step: [annualWorkerStep:partition2]
+20:48:32.590 INFO  [batch-partition-1] o.s.batch.core.step.AbstractStep - Executing step: [annualWorkerStep:partition1]
+20:48:32.591 INFO  [batch-partition-4] o.s.batch.core.step.AbstractStep - Executing step: [annualWorkerStep:partition3]
+20:48:32.591 INFO  [batch-partition-2] o.s.batch.core.step.AbstractStep - Executing step: [annualWorkerStep:partition0]
+20:48:32.647 INFO  [batch-partition-1] o.s.batch.core.step.AbstractStep - Step: [annualWorkerStep:partition1] executed in 56ms
+20:48:32.653 INFO  [batch-partition-4] o.s.batch.core.step.AbstractStep - Step: [annualWorkerStep:partition3] executed in 63ms
+20:48:32.653 INFO  [batch-partition-3] o.s.batch.core.step.AbstractStep - Step: [annualWorkerStep:partition2] executed in 63ms
+20:48:32.654 INFO  [batch-partition-2] o.s.batch.core.step.AbstractStep - Step: [annualWorkerStep:partition0] executed in 64ms
+20:48:32.655 INFO  [main] o.s.batch.core.step.AbstractStep - Step: [annualManagerStep] executed in 68ms
+20:48:32.658 INFO  [main] o.s.batch.core.step.AbstractStep - Executing step: [annualSummaryStep]
+20:48:32.659 INFO  [main] o.s.batch.core.step.AbstractStep - Step: [annualSummaryStep] executed in 1ms
+20:48:32.660 INFO  [main] c.d.b.b.listener.JobRunAuditListener - JOB_FIN nombre=annualStatementJob estado=COMPLETED duracionMs=76 leidos=1000 escritos=614 omitidos=386
+20:48:32.660 INFO  [main] o.s.b.c.l.s.TaskExecutorJobLauncher - Job: [SimpleJob: [name=annualStatementJob]] completed with the following parameters: [{JobParameter{name='run.id', value=1788137312346, type=class java.lang.Long, identifying=true},JobParameter{name='dataset', value=semana_3, type=class java.lang.String, identifying=true}}] and the following status: [COMPLETED] in 76ms
+20:48:32.660 INFO  [main] c.d.b.batch.runner.BatchJobRunner - EXECUTION_SUMMARY|annual-statements|COMPLETED|76|1000|614|386
+20:48:32.663 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+20:48:32.664 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

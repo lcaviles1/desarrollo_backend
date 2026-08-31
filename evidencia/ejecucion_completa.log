@@ -1,0 +1,83 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+20:47:47.970 INFO  [main] c.d.b.b.BankBatchResilienceApplication - Starting BankBatchResilienceApplication v0.0.1-SNAPSHOT using Java 21.0.11 with PID 3673 (/Users/lucas/Documents/Codex/2026-08-30/vi/work/scaffold/bank-batch-resilience/target/bank-batch-resilience-0.0.1-SNAPSHOT.jar started by lucas in /Users/lucas/Documents/Codex/2026-08-30/vi/work/scaffold/bank-batch-resilience)
+20:47:47.971 INFO  [main] c.d.b.b.BankBatchResilienceApplication - No active profile set, falling back to 1 default profile: "default"
+20:47:48.271 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+20:47:48.309 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@59ce792e
+20:47:48.310 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+20:47:48.389 INFO  [main] o.s.b.c.s.item.ChunkOrientedTasklet - DEPRECATION NOTE: The legacy implementation of the chunk-oriented processing model is deprecated as of Spring Batch 6.0 and will be removed in version 7.0.
+20:47:48.400 INFO  [main] o.s.b.c.s.item.ChunkOrientedTasklet - DEPRECATION NOTE: The legacy implementation of the chunk-oriented processing model is deprecated as of Spring Batch 6.0 and will be removed in version 7.0.
+20:47:48.404 INFO  [main] o.s.b.c.s.item.ChunkOrientedTasklet - DEPRECATION NOTE: The legacy implementation of the chunk-oriented processing model is deprecated as of Spring Batch 6.0 and will be removed in version 7.0.
+20:47:48.471 INFO  [main] c.d.b.b.BankBatchResilienceApplication - Started BankBatchResilienceApplication in 0.644 seconds (process running for 0.796)
+20:47:48.472 INFO  [main] c.d.b.batch.runner.BatchJobRunner - CONFIGURACION gridSize=4 corePool=4 maxPool=8 chunkSize=50 job=all
+20:47:48.487 INFO  [main] o.s.b.c.l.s.TaskExecutorJobLauncher - Job: [SimpleJob: [name=dailyTransactionJob]] launched with the following parameters: [{JobParameter{name='run.id', value=2026083003, type=class java.lang.Long, identifying=true},JobParameter{name='dataset', value=semana_3, type=class java.lang.String, identifying=true}}]
+20:47:48.506 INFO  [main] c.d.b.b.listener.JobRunAuditListener - JOB_INICIO nombre=dailyTransactionJob executionId=5 parametros={JobParameter{name='run.id', value=2026083003, type=class java.lang.Long, identifying=true},JobParameter{name='dataset', value=semana_3, type=class java.lang.String, identifying=true}}
+20:47:48.511 INFO  [main] o.s.batch.core.step.AbstractStep - Executing step: [transactionPrepareStep]
+20:47:48.516 INFO  [main] o.s.batch.core.step.AbstractStep - Step: [transactionPrepareStep] executed in 5ms
+20:47:48.521 INFO  [main] o.s.batch.core.step.AbstractStep - Executing step: [transactionManagerStep]
+20:47:48.530 INFO  [batch-partition-1] o.s.batch.core.step.AbstractStep - Executing step: [transactionWorkerStep:partition3]
+20:47:48.530 INFO  [batch-partition-3] o.s.batch.core.step.AbstractStep - Executing step: [transactionWorkerStep:partition2]
+20:47:48.531 INFO  [batch-partition-4] o.s.batch.core.step.AbstractStep - Executing step: [transactionWorkerStep:partition0]
+20:47:48.531 INFO  [batch-partition-2] o.s.batch.core.step.AbstractStep - Executing step: [transactionWorkerStep:partition1]
+20:47:48.549 WARN  [batch-partition-4] c.d.b.b.p.TransientFailureSimulator - FALLO_TRANSITORIO_SIMULADO job=dailyTransactionJob accion=reintentar
+20:47:48.551 WARN  [batch-partition-4] c.d.b.b.l.RetryLoggingListener - REINTENTO_TRANSITORIO intento=1 tipo=TransientDataAccessResourceException mensaje=Fallo transitorio controlado para demostrar la politica de reintento de dailyTransactionJob
+20:47:48.637 INFO  [batch-partition-2] o.s.batch.core.step.AbstractStep - Step: [transactionWorkerStep:partition1] executed in 108ms
+20:47:48.638 INFO  [batch-partition-3] o.s.batch.core.step.AbstractStep - Step: [transactionWorkerStep:partition2] executed in 108ms
+20:47:48.638 INFO  [batch-partition-1] o.s.batch.core.step.AbstractStep - Step: [transactionWorkerStep:partition3] executed in 108ms
+20:47:48.685 INFO  [batch-partition-4] o.s.batch.core.step.AbstractStep - Step: [transactionWorkerStep:partition0] executed in 155ms
+20:47:48.687 INFO  [main] o.s.batch.core.step.AbstractStep - Step: [transactionManagerStep] executed in 167ms
+20:47:48.690 INFO  [main] o.s.batch.core.step.AbstractStep - Executing step: [transactionSummaryStep]
+20:47:48.691 INFO  [main] o.s.batch.core.step.AbstractStep - Step: [transactionSummaryStep] executed in 1ms
+20:47:48.694 INFO  [main] c.d.b.b.listener.JobRunAuditListener - JOB_FIN nombre=dailyTransactionJob estado=COMPLETED duracionMs=189 leidos=1000 escritos=401 omitidos=599
+20:47:48.695 INFO  [main] o.s.b.c.l.s.TaskExecutorJobLauncher - Job: [SimpleJob: [name=dailyTransactionJob]] completed with the following parameters: [{JobParameter{name='run.id', value=2026083003, type=class java.lang.Long, identifying=true},JobParameter{name='dataset', value=semana_3, type=class java.lang.String, identifying=true}}] and the following status: [COMPLETED] in 189ms
+20:47:48.695 INFO  [main] c.d.b.batch.runner.BatchJobRunner - EXECUTION_SUMMARY|daily-transactions|COMPLETED|189|1000|401|599
+20:47:48.697 INFO  [main] o.s.b.c.l.s.TaskExecutorJobLauncher - Job: [SimpleJob: [name=monthlyInterestJob]] launched with the following parameters: [{JobParameter{name='run.id', value=2026083003, type=class java.lang.Long, identifying=true},JobParameter{name='dataset', value=semana_3, type=class java.lang.String, identifying=true}}]
+20:47:48.698 INFO  [main] c.d.b.b.listener.JobRunAuditListener - JOB_INICIO nombre=monthlyInterestJob executionId=6 parametros={JobParameter{name='run.id', value=2026083003, type=class java.lang.Long, identifying=true},JobParameter{name='dataset', value=semana_3, type=class java.lang.String, identifying=true}}
+20:47:48.700 INFO  [main] o.s.batch.core.step.AbstractStep - Executing step: [interestPrepareStep]
+20:47:48.701 INFO  [main] o.s.batch.core.step.AbstractStep - Step: [interestPrepareStep] executed in 1ms
+20:47:48.703 INFO  [main] o.s.batch.core.step.AbstractStep - Executing step: [interestManagerStep]
+20:47:48.707 INFO  [batch-partition-4] o.s.batch.core.step.AbstractStep - Executing step: [interestWorkerStep:partition2]
+20:47:48.708 INFO  [batch-partition-3] o.s.batch.core.step.AbstractStep - Executing step: [interestWorkerStep:partition0]
+20:47:48.708 INFO  [batch-partition-2] o.s.batch.core.step.AbstractStep - Executing step: [interestWorkerStep:partition1]
+20:47:48.708 INFO  [batch-partition-1] o.s.batch.core.step.AbstractStep - Executing step: [interestWorkerStep:partition3]
+20:47:48.711 WARN  [batch-partition-4] c.d.b.b.p.TransientFailureSimulator - FALLO_TRANSITORIO_SIMULADO job=monthlyInterestJob accion=reintentar
+20:47:48.712 WARN  [batch-partition-4] c.d.b.b.l.RetryLoggingListener - REINTENTO_TRANSITORIO intento=1 tipo=TransientDataAccessResourceException mensaje=Fallo transitorio controlado para demostrar la politica de reintento de monthlyInterestJob
+20:47:48.751 INFO  [batch-partition-1] o.s.batch.core.step.AbstractStep - Step: [interestWorkerStep:partition3] executed in 44ms
+20:47:48.756 INFO  [batch-partition-2] o.s.batch.core.step.AbstractStep - Step: [interestWorkerStep:partition1] executed in 49ms
+20:47:48.758 INFO  [batch-partition-3] o.s.batch.core.step.AbstractStep - Step: [interestWorkerStep:partition0] executed in 51ms
+20:47:48.839 INFO  [batch-partition-4] o.s.batch.core.step.AbstractStep - Step: [interestWorkerStep:partition2] executed in 131ms
+20:47:48.840 INFO  [main] o.s.batch.core.step.AbstractStep - Step: [interestManagerStep] executed in 136ms
+20:47:48.842 INFO  [main] c.d.b.b.listener.JobRunAuditListener - JOB_FIN nombre=monthlyInterestJob estado=COMPLETED duracionMs=143 leidos=1000 escritos=370 omitidos=630
+20:47:48.842 INFO  [main] o.s.b.c.l.s.TaskExecutorJobLauncher - Job: [SimpleJob: [name=monthlyInterestJob]] completed with the following parameters: [{JobParameter{name='run.id', value=2026083003, type=class java.lang.Long, identifying=true},JobParameter{name='dataset', value=semana_3, type=class java.lang.String, identifying=true}}] and the following status: [COMPLETED] in 143ms
+20:47:48.842 INFO  [main] c.d.b.batch.runner.BatchJobRunner - EXECUTION_SUMMARY|monthly-interest|COMPLETED|143|1000|370|630
+20:47:48.844 INFO  [main] o.s.b.c.l.s.TaskExecutorJobLauncher - Job: [SimpleJob: [name=annualStatementJob]] launched with the following parameters: [{JobParameter{name='run.id', value=2026083003, type=class java.lang.Long, identifying=true},JobParameter{name='dataset', value=semana_3, type=class java.lang.String, identifying=true}}]
+20:47:48.845 INFO  [main] c.d.b.b.listener.JobRunAuditListener - JOB_INICIO nombre=annualStatementJob executionId=7 parametros={JobParameter{name='run.id', value=2026083003, type=class java.lang.Long, identifying=true},JobParameter{name='dataset', value=semana_3, type=class java.lang.String, identifying=true}}
+20:47:48.846 INFO  [main] o.s.batch.core.step.AbstractStep - Executing step: [annualPrepareStep]
+20:47:48.848 INFO  [main] o.s.batch.core.step.AbstractStep - Step: [annualPrepareStep] executed in 1ms
+20:47:48.850 INFO  [main] o.s.batch.core.step.AbstractStep - Executing step: [annualManagerStep]
+20:47:48.855 INFO  [batch-partition-4] o.s.batch.core.step.AbstractStep - Executing step: [annualWorkerStep:partition1]
+20:47:48.855 INFO  [batch-partition-2] o.s.batch.core.step.AbstractStep - Executing step: [annualWorkerStep:partition0]
+20:47:48.855 INFO  [batch-partition-1] o.s.batch.core.step.AbstractStep - Executing step: [annualWorkerStep:partition2]
+20:47:48.855 INFO  [batch-partition-3] o.s.batch.core.step.AbstractStep - Executing step: [annualWorkerStep:partition3]
+20:47:48.859 WARN  [batch-partition-4] c.d.b.b.p.TransientFailureSimulator - FALLO_TRANSITORIO_SIMULADO job=annualStatementJob accion=reintentar
+20:47:48.859 WARN  [batch-partition-4] c.d.b.b.l.RetryLoggingListener - REINTENTO_TRANSITORIO intento=1 tipo=TransientDataAccessResourceException mensaje=Fallo transitorio controlado para demostrar la politica de reintento de annualStatementJob
+20:47:48.926 INFO  [batch-partition-3] o.s.batch.core.step.AbstractStep - Step: [annualWorkerStep:partition3] executed in 71ms
+20:47:48.926 INFO  [batch-partition-2] o.s.batch.core.step.AbstractStep - Step: [annualWorkerStep:partition0] executed in 71ms
+20:47:48.927 INFO  [batch-partition-1] o.s.batch.core.step.AbstractStep - Step: [annualWorkerStep:partition2] executed in 72ms
+20:47:48.983 INFO  [batch-partition-4] o.s.batch.core.step.AbstractStep - Step: [annualWorkerStep:partition1] executed in 128ms
+20:47:48.985 INFO  [main] o.s.batch.core.step.AbstractStep - Step: [annualManagerStep] executed in 134ms
+20:47:48.987 INFO  [main] o.s.batch.core.step.AbstractStep - Executing step: [annualSummaryStep]
+20:47:48.988 INFO  [main] o.s.batch.core.step.AbstractStep - Step: [annualSummaryStep] executed in 1ms
+20:47:48.990 INFO  [main] c.d.b.b.listener.JobRunAuditListener - JOB_FIN nombre=annualStatementJob estado=COMPLETED duracionMs=144 leidos=1000 escritos=614 omitidos=386
+20:47:48.990 INFO  [main] o.s.b.c.l.s.TaskExecutorJobLauncher - Job: [SimpleJob: [name=annualStatementJob]] completed with the following parameters: [{JobParameter{name='run.id', value=2026083003, type=class java.lang.Long, identifying=true},JobParameter{name='dataset', value=semana_3, type=class java.lang.String, identifying=true}}] and the following status: [COMPLETED] in 144ms
+20:47:48.990 INFO  [main] c.d.b.batch.runner.BatchJobRunner - EXECUTION_SUMMARY|annual-statements|COMPLETED|144|1000|614|386
+20:47:48.993 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+20:47:48.994 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
